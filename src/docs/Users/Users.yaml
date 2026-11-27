@@ -1,0 +1,219 @@
+paths:
+  /api/users:
+    get:
+      summary: Obtiene todos los usuarios registrados
+      tags:
+        - Users
+      responses:
+        "200":
+          description: Lista de usuarios obtenida correctamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  payload:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/User"
+        "500":
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/users/{uid}:
+    get:
+      summary: Obtiene un usuario por su identificador
+      tags:
+        - Users
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          description: ID de MongoDB del usuario
+          schema:
+            type: string
+            example: 65f1a2b3c4d5e6f7a8b9c0d1
+      responses:
+        "200":
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  payload:
+                    $ref: "#/components/schemas/User"
+        "404":
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                status: error
+                error: User not found
+
+    put:
+      summary: Actualiza los datos de un usuario existente
+      tags:
+        - Users
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          description: ID de MongoDB del usuario a actualizar
+          schema:
+            type: string
+            example: 65f1a2b3c4d5e6f7a8b9c0d1
+      requestBody:
+        required: true
+        $ref: "#/components/requestBodies/UpdateUser"
+      responses:
+        "200":
+          description: Usuario actualizado correctamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: User updated
+        "404":
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                status: error
+                error: User not found
+
+    delete:
+      summary: Elimina un usuario por su identificador
+      tags:
+        - Users
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          description: ID de MongoDB del usuario a eliminar
+          schema:
+            type: string
+            example: 65f1a2b3c4d5e6f7a8b9c0d1
+      responses:
+        "200":
+          description: Respuesta de eliminacion del usuario
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: User deleted
+
+components:
+  schemas:
+    User:
+      type: object
+      required:
+        - first_name
+        - last_name
+        - email
+        - password
+      properties:
+        _id:
+          type: string
+          description: ID autogenerado por MongoDB
+          example: 65f1a2b3c4d5e6f7a8b9c0d1
+        first_name:
+          type: string
+          description: Nombre del usuario
+          example: Juan
+        last_name:
+          type: string
+          description: Apellido del usuario
+          example: Perez
+        email:
+          type: string
+          format: email
+          description: Correo electronico unico del usuario
+          example: juan.perez@example.com
+        password:
+          type: string
+          description: Contrasena encriptada con bcrypt
+          example: $2b$10$examplehashedpasswordstring
+        role:
+          type: string
+          description: Rol asignado al usuario
+          default: user
+          example: user
+        pets:
+          type: array
+          description: Mascotas adoptadas por el usuario
+          items:
+            type: object
+            properties:
+              _id:
+                type: string
+                description: Referencia al ID de la mascota en la coleccion Pets
+                example: 65f1a2b3c4d5e6f7a8b9c0d2
+          default: []
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          example: error
+        error:
+          type: string
+          example: User not found
+
+  requestBodies:
+    UpdateUser:
+      description: Campos editables de un usuario
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              first_name:
+                type: string
+                example: Juan
+              last_name:
+                type: string
+                example: Gomez
+              email:
+                type: string
+                format: email
+                example: juan.gomez@example.com
+              password:
+                type: string
+                example: nuevaClave123
+              role:
+                type: string
+                example: admin
+              pets:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    _id:
+                      type: string
+                      example: 65f1a2b3c4d5e6f7a8b9c0d2
