@@ -123,3 +123,33 @@ Una vez levantado el contenedor, verifica la documentacion Swagger en `http://lo
 - `GET /api/mocks/mockingpets`: devuelve 50 mascotas simuladas con Faker sin persistir en MongoDB.
 - `GET /api/mocks/mockingusers`: devuelve 50 usuarios simulados con contrasena `"coder123"` hasheada con bcrypt.
 - `POST /api/mocks/generateData`: genera e inserta en MongoDB la cantidad indicada de `users` y `pets`.
+
+---
+
+## Evidencias de Funcionamiento
+
+### 1. Documentacion Swagger del modulo `Users` (`/api/docs`)
+
+![Swagger UI modulo Users](docs/capturas/01-swagger-users.png)
+
+![Swagger UI detalle GET /api/users](docs/capturas/02-swagger-get-users.png)
+
+### 2. Tests funcionales de `adoption.router.js` (`npm test`)
+
+![Tests funcionales de adopciones](docs/capturas/03-tests-adoptions.png)
+
+### 3. Construccion de la imagen Docker (`docker build`)
+
+![Docker build de la imagen](docs/capturas/04-docker-build.png)
+
+### 4. Ejecucion del contenedor (`docker run` y `docker ps`)
+
+![Docker run contenedor adoptme-api](docs/capturas/05-docker-run.png)
+
+![Docker ps contenedor activo](docs/capturas/06-docker-ps.png)
+
+### 5. Publicacion en Dockerhub (`docker push` y repositorio publico)
+
+![Docker push a Dockerhub](docs/capturas/07-docker-push.png)
+
+![Imagen publicada en Dockerhub](docs/capturas/08-dockerhub-tags.png)
